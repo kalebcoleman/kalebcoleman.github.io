@@ -32,9 +32,9 @@ PAGE_DESCRIPTIONS: dict[str, str] = _SITE["page_descriptions"]
 
 PROJECTS: list[dict[str, Any]] = _PROJECT_DATA["projects"]
 
-# Home page layout: explicit slugs in display order. Media lives on each project,
-# so reordering never pairs a project with the wrong image or video.
-HOME_LAYOUT: dict[str, Any] = _PROJECT_DATA["home_layout"]
+# Page sections: explicit slugs in display order for the home page and the projects page.
+# Media lives on each project, so reordering never pairs a project with the wrong image or video.
+PAGE_SECTIONS: list[dict[str, Any]] = _PROJECT_DATA["sections"]
 
 RESUME_FILE = "resume.pdf"
 
@@ -68,15 +68,15 @@ def projects_by_slugs(slugs: list[str]) -> list[dict[str, Any]]:
     return [by_slug[slug] for slug in slugs]
 
 
-def home_sections(layout: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Resolve HOME_LAYOUT slugs into project dicts, preserving the listed order."""
-    layout = HOME_LAYOUT if layout is None else layout
-    return {
-        "lead": projects_by_slugs([layout["lead"]])[0],
-        "secondary": projects_by_slugs(layout["secondary"]),
-        "more_robotics": projects_by_slugs(layout["more_robotics"]),
-        "data_science": projects_by_slugs(layout["data_science"]),
-    }
+def resolved_sections(layout: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    """Resolve section slugs into project dicts, preserving the listed order."""
+    layout = PAGE_SECTIONS if layout is None else layout
+    resolved: list[dict[str, Any]] = []
+    for section in layout:
+        item = dict(section)
+        item["projects"] = projects_by_slugs(section["slugs"])
+        resolved.append(item)
+    return resolved
 
 
 def build_context(*, page_title: str, active_page: str, **extra: Any) -> dict[str, Any]:
@@ -106,7 +106,7 @@ def home() -> str:
         **build_context(
             page_title="Home",
             active_page="home",
-            sections=home_sections(),
+            sections=resolved_sections(),
             skills=SKILLS,
         ),
     )
@@ -119,7 +119,7 @@ def projects() -> str:
         **build_context(
             page_title="Projects",
             active_page="projects",
-            projects=[project for project in PROJECTS if project.get("layout") != "feature" and not project.get("hidden")],
+            sections=resolved_sections(),
             feature_projects=[project for project in PROJECTS if project.get("layout") == "feature" and not project.get("hidden")],
         ),
     )

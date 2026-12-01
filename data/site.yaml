@@ -4,20 +4,17 @@
 profile:
   name: Kaleb Coleman
   email: kaleb.a.coleman@gmail.com
-  headline: Perception, simulation, and control for robot digital twins
+  headline: Real-to-sim digital twins for contact-rich manipulation
   intro: >-
-    I am an M.S. AI Engineering (Robotics) student at ASU and a researcher in the RISE Lab. I use real
-    UR5e wrist-camera recordings to reconstruct scenes in NVIDIA Isaac Sim, and I study quadrotor control
-    and Unitree G1 locomotion in simulation. I came to robotics through data science and machine learning.
+    I am an M.S. AI Engineering student at Arizona State University, expected May 2028, in Dr. Wenlong
+    Zhang's lab. My thesis is a real-to-sim-to-real digital twin for contact-rich manipulation on a UR5e:
+    a Jenga player, possibly with a person in the loop. That loop is in progress and is not validated.
+    I interned in information security with the Gila River Indian Community from June through December 2026.
   direction: >-
-    What works today is the perception step: recorded wrist-camera views can be matched to part poses and
-    rebuilt in simulation. Taking a plan from that twin back to the physical robot is the longer-term goal
-    and is not yet shown. The twins are not yet calibrated against hardware. With Dr. Wenlong Zhang, I am
-    exploring a Jenga-playing robot that could use approaches such as model predictive control or
-    reinforcement learning. That is a research direction, not a finished robot or a proven controller.
+    The piece underway is a scene scan. Wrist-camera photos are segmented with SAM 3 and matched to known
+    simulation assets. Sending a plan back to the robot is not shown, and there are no Jenga results.
   summary: >-
-    Digital twins, simulation, and control research, grounded in data science, machine learning, and
-    enterprise security experience.
+    Real-to-sim digital twins for contact-rich manipulation, plus selected data and AI projects.
   degree: M.S. AI Engineering (Robotics), ASU
   minor: Cybersecurity minor
   graduation: Expected May 2028
@@ -27,7 +24,7 @@ profile:
   x_handle: "@kalebcoIeman"
   site_url: https://kalebcoleman.github.io/
   site_description: >-
-    Kaleb Coleman builds UR5e digital twins from wrist-camera data in Isaac Sim, with quadrotor control and Unitree G1 locomotion.
+    Kaleb Coleman, ASU M.S. AI Engineering (May 2028): UR5e real-to-sim digital twins for contact-rich manipulation.
   # Social preview card (1200x630) and the text shown when a page is shared.
   og_image: images/og-card.jpg
   og_image_alt: >-
@@ -37,23 +34,20 @@ profile:
 # One description per page, used for the meta description and link previews.
 page_descriptions:
   home: >-
-    Kaleb Coleman builds UR5e digital twins from wrist-camera data in Isaac Sim, with quadrotor control and Unitree G1 locomotion.
+    Kaleb Coleman, ASU M.S. AI Engineering (May 2028): UR5e real-to-sim digital twins for contact-rich manipulation.
   projects: >-
-    Projects by Kaleb Coleman: a UR5e digital twin in Isaac Sim, quadrotor trajectory control, Unitree G1 locomotion, and earlier data science work.
+    Selected work by Kaleb Coleman: a UR5e scene scan in progress, an S500 quadrotor study, contact-rich assembly, and public data and AI projects.
   skills: >-
-    Technical skills of Kaleb Coleman: Isaac Sim, Isaac Lab, MuJoCo, ROS 2 and Nav2, PyTorch and
-    reinforcement learning, Python, R, SQL, and data engineering.
+    Skills Kaleb Coleman uses for UR5e work, Isaac Sim, MuJoCo, ROS 2, Python, R, and data engineering.
   experience: >-
-    Kaleb Coleman: M.S. robotics student at ASU, security analyst intern, RISE Lab researcher, and
-    DataFest 2026 Best Visualization award winner.
+    Kaleb Coleman: ASU M.S. student in the RISE Lab with Dr. Wenlong Zhang, GRIC security intern, and DataFest 2026 award.
   contact: >-
-    Contact Kaleb Coleman about robotics research, internships, and collaborations: email, LinkedIn,
-    GitHub, and X.
+    Contact Kaleb Coleman about robotics research, internships, and collaborations: email, LinkedIn, GitHub, and X.
 
 # Each group may carry an `evidence` link: either `url` (external) or `endpoint` (+ optional `anchor`).
 skills:
   - name: Robotics / Simulation
-    summary: Tools used for wrist-camera perception, simulation in Isaac Sim, and control studies.
+    summary: Tools for the UR5e scene scan, Isaac Sim, and the quadrotor and assembly studies.
     items:
       - NVIDIA Isaac Sim
       - Isaac Lab
@@ -71,7 +65,7 @@ skills:
     evidence:
       label: Explore robotics projects
       endpoint: projects
-      anchor: research
+      anchor: hardware
   - name: Languages
     summary: Core programming languages used across modeling, data pipelines, and application work.
     items: [Python, R, SQL, C, HTML/CSS]
@@ -108,7 +102,7 @@ skills:
       - R Markdown
     evidence:
       label: See sports data engineering
-      url: https://github.com/kalebcoleman/spatialSportsR
+      url: https://github.com/kalebcoleman/nba-data
   - name: Tools / Systems
     summary: Workflow, deployment, and engineering tools used to ship and maintain projects.
     items:
@@ -163,31 +157,29 @@ experience:
     period: January 2019 – August 2021
 
 research_items:
-  - title: Energy-aware prescribed-time quadrotor trajectory following
+  - title: UR5e scene scan to simulation
     summary: >-
-      Team project with John Lok. Our team designed and improved a prescribed-time quadrotor controller
-      in simulation, which achieved the best score among all class teams on the disturbance benchmark; we are
-      working toward a publication. The team's Nov 16, 2026 simulation update reports 205, 224, and 248
-      successes out of 300 for fixed inertia, torque term only, and full adaptation. Nothing has flown.
-  - title: twinsmith UR5e digital twin
+      Thesis work with Dr. Wenlong Zhang. Wrist-camera photos are segmented with SAM 3 and matched to known
+      simulation assets. The real-to-sim-to-real loop is not validated, and there are no Jenga results.
+      Coming soon.
+  - title: S500 prescribed-time controller
     summary: >-
-      Real UR5e wrist-camera clips are matched to part poses and rebuilt in Isaac Sim. The project cut mean
-      read-and-match time from 11.64 s to 5.63 s on 29 clips, with unchanged pose estimates. Sending a plan
-      back to the physical robot is not yet shown.
-  - title: Unitree G1 humanoid locomotion
-    summary: >-
-      Simulation only. Fall-to-walk success was 51.6% (387 of 750) with the recovery checkpoint and
-      upper-body blend, against 28.7% (215 of 749) for the matched baseline. Walking: 237 of 256 stayed up
-      through a pushed test. One policy, one training seed.
+      Joint work with John Lok. We designed and improved a prescribed-time quadrotor controller in
+      simulation, which achieved the best score among all class teams on the disturbance benchmark.
+      We are working toward a publication. The Nov 16, 2026 update reports 205, 224, and 248 successes
+      out of 300 paired simulations. Nothing has flown.
   - title: Contact-rich robotic assembly
     summary: >-
-      Runs in simulation: a UR5e assembly testbed in Isaac Sim 6.2 where a joint-strength model decides
-      whether each connection holds. 21 of 29 catalogued structures complete. No real-robot trials yet.
-  - title: Jenga-playing robot (thesis direction)
+      A public UR5e assembly repo. 21 of 29 structures complete in simulation, and GitHub Actions runs CI.
+      The ROS 2 package builds LEGO on fake hardware only and has not been run on the robot.
+  - title: twinsmith
     summary: >-
-      My M.S. thesis direction with Dr. Wenlong Zhang: a real-to-sim-to-real UR5e that plays Jenga with a
-      person, possibly using model predictive control or reinforcement learning. It is not built, and no
-      controller has been shown.
+      MCP tooling for Isaac Sim. A component benchmark cut mean read-and-match time from 11.64 s to 5.63 s
+      across 29 clips, with the same pose estimates. The tools do not command a physical robot.
+  - title: Unitree G1 locomotion
+    summary: >-
+      Simulation side project. Fall-to-walk success was 51.6% (387 of 750) with the recovery checkpoint and
+      upper-body blend, against 28.7% (215 of 749) for the matched baseline.
 
 awards:
   - title: Best Visualization — NAU ASA DataFest 2026

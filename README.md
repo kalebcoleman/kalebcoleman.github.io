@@ -1,6 +1,6 @@
 # Kaleb Coleman Portfolio
 
-Portfolio site for my robotics work: a UR5e digital twin in twinsmith (real wrist-camera recordings reconstructed in Isaac Sim; the return to the physical robot is not yet shown), energy-aware quadrotor trajectory following, Unitree G1 locomotion, contact-rich assembly, and earlier data science projects. Flask and Jinja render the pages for local development and for a static GitHub Pages export.
+Portfolio site for my robotics work: a UR5e scene scan that is still in progress, an S500 prescribed-time controller studied in simulation with John Lok, contact-rich assembly, polished data and AI projects, and lower tooling and side projects (twinsmith and a Unitree G1 simulation study). Flask and Jinja render the pages for local development and for a static GitHub Pages export.
 
 ## Public website
 
@@ -55,10 +55,10 @@ Every project is one entry in [`data/projects.yaml`](data/projects.yaml). No Pyt
        caption: What the image shows.
    ```
 
-   Only `slug`, `name`, `repo_name`, `summary`, and `stack` are required. The comment at the top of the file lists every optional field, including `layout: feature` for a full-width panel like the NAU capstone.
+   Only `slug`, `name`, `repo_name`, `summary`, and `stack` are required. The comment at the top of the file lists every optional field. Do not link a private repository. The NAU capstone is a résumé line only and is not a project card.
 
 2. Put any image or video under `static/images/` or `static/media/`.
-3. To show it on the home page, add its slug to `home_layout` at the top of the same file (`lead`, `secondary`, `more_robotics`, or `data_science`). Home-page projects need a `tagline` and a `badge`; the lead needs `media`.
+3. Add its slug to a group under `sections` at the top of the same file (`hardware`, `data`, or `tooling`). That list is the order on both the home page and the projects page. Home-page projects need a `tagline` and a `badge`. Use `placeholder` when a card has no public image.
 4. Run `python tests/test_routes.py`. The tests check that slugs are unique, media files exist, alt text is present, and no private repository is linked.
 
 Profile text, skills, experience, and education are in [`data/site.yaml`](data/site.yaml).
@@ -73,10 +73,11 @@ The static export includes Home, Projects, Skills, Experience, Contact, the rés
 
 ## Content conventions
 
-- Robotics results are simulation-based. "Digital twin" here means the simulation side: a physics model of a real robot that is not yet calibrated against hardware. Hardware validation is future work, and the Jenga-playing robot is a research direction, not a built system.
+- The thesis is a real-to-sim-to-real digital twin for contact-rich manipulation. The scene scan is in progress. Do not claim a validated loop or Jenga results.
+- The quadrotor study is joint work with John Lok and is written as "we". The verified figure is 205, 224, and 248 of 300 paired simulations. It is simulation only: no flight tests and no battery-savings claims. Do not link the private repository.
 - Robotics projects use a `status` mapping (`simulated`, `developing`, `planned`) so simulation results, work in progress, and plans stay distinct.
-- Each project carries its own `media` and `image`, so reordering `home_layout` never mismatches media.
-- Do not link or describe private repositories without the owner's approval.
+- Each project carries its own `media` and `image`, so reordering `sections` never mismatches media.
+- Do not link a private repository, and do not show private media.
 
 ## License
 
