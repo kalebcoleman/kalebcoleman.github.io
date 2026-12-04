@@ -89,8 +89,9 @@ class PortfolioRouteTests(unittest.TestCase):
         projects_page = self.client.get("/projects")
         self.assertEqual(projects_page.status_code, 200)
         self.assertIn(b"NBA Shot Data Engineering Package", projects_page.data)
-        self.assertIn(b"Diffusion and Autoencoder Image Models", projects_page.data)
-        self.assertIn(b"AI Multitool Assistant", projects_page.data)
+        # Weak older entries are hidden via the `hidden` flag (kept in the YAML so they can return).
+        self.assertNotIn(b"Diffusion and Autoencoder Image Models", projects_page.data)
+        self.assertNotIn(b"AI Multitool Assistant", projects_page.data)
         self.assertNotIn(b"Build Notes Across Portfolio Projects", projects_page.data)
 
     def test_navigation_and_resume_action_present(self) -> None:
@@ -127,26 +128,34 @@ class PortfolioRouteTests(unittest.TestCase):
                 self.assertIn(project["media"]["src"], card)
             else:
                 self.assertIn(project["placeholder"], card)
-        self.assertIn("media", home_sections()["lead"])
+        # The lead renders its own media when it has one, or its text placeholder when it does not.
+        lead = home_sections()["lead"]
+        self.assertTrue(lead.get("media") or lead.get("placeholder"))
 
-    def test_home_leads_with_digital_twins_across_systems_and_keeps_older_work_below(self) -> None:
+    def test_home_leads_with_the_drone_then_digital_twins_and_keeps_older_work_below(self) -> None:
         home = self.client.get("/home").get_data(as_text=True)
         order = (
-            "twinsmith</h3>", "Prescribed-Time Quadrotor Trajectory Following", "Unitree G1 Humanoid Locomotion",
+            "Prescribed-Time Quadrotor Trajectory Following", "twinsmith</h3>", "Unitree G1 Humanoid Locomotion",
             "Contact-Rich Robotic Assembly Testbed", "TurtleBot3 ROS 2 Sensing and Nav2", "DataFest", "NBA Win Modeling",
         )
         for marker in order:
             self.assertIn(marker, home)
         positions = [home.index(marker) for marker in order]
         self.assertEqual(positions, sorted(positions))
-        self.assertEqual(HOME_LAYOUT["lead"], "twinsmith")
+        self.assertEqual(HOME_LAYOUT["lead"], "quadrotor-control")
+        # Projects page order (Main tier): drone, then the digital-twins work (twinsmith, Jenga direction).
         self.assertEqual([p["slug"] for p in PROJECTS if p.get("layout") != "feature"][:4], [
-            "twinsmith", "quadrotor-control", "g1-locomotion-lab", "contact-assembly-lab",
+            "quadrotor-control", "twinsmith", "jenga-direction", "g1-locomotion-lab",
         ])
         self.assertIn("237 of 256", home)
+        projects_page = self.client.get("/projects").get_data(as_text=True)
+        # Older work stays off the home grid; the visible older project remains on the projects page.
         for older in ("AI Multitool", "NAU Course Catalog Scraper", "NBA Shot Data Engineering Package", "Diffusion and Autoencoder Image Models"):
             self.assertNotIn(older, home)
-            self.assertIn(older, self.client.get("/projects").get_data(as_text=True))
+        self.assertIn("NBA Shot Data Engineering Package", projects_page)
+        # Weak older entries are hidden on the projects page.
+        for hidden in ("AI Multitool", "NAU Course Catalog Scraper", "Diffusion and Autoencoder Image Models"):
+            self.assertNotIn(hidden, projects_page)
 
     def test_image_reconstruction_is_a_minor_older_project(self) -> None:
         robotics_and_data = [p["slug"] for p in PROJECTS if p.get("layout") != "feature"]

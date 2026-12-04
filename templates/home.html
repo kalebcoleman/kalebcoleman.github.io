@@ -34,7 +34,7 @@
 
     {% set lead = sections.lead %}
     <article class="lead-demo" aria-labelledby="lead-title">
-        <div class="lead-media">{{ media_figure(lead.media) }}</div>
+        <div class="lead-media">{{ card_media(lead) }}</div>
         <div class="lead-copy">
             <p class="project-kicker"><span class="status-badge">{{ lead.badge }}</span></p>
             <h3 id="lead-title">{{ lead.name }}</h3>

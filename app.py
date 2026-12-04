@@ -119,8 +119,8 @@ def projects() -> str:
         **build_context(
             page_title="Projects",
             active_page="projects",
-            projects=[project for project in PROJECTS if project.get("layout") != "feature"],
-            feature_projects=[project for project in PROJECTS if project.get("layout") == "feature"],
+            projects=[project for project in PROJECTS if project.get("layout") != "feature" and not project.get("hidden")],
+            feature_projects=[project for project in PROJECTS if project.get("layout") == "feature" and not project.get("hidden")],
         ),
     )
 

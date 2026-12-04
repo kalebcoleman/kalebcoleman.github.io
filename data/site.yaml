@@ -134,32 +134,46 @@ skills:
       endpoint: experience
 
 experience:
+  - title: Master's Research Student
+    organization: RISE Lab, Arizona State University
+    period: August 2026 – present
+    summary: >-
+      Unpaid master's research on perception, simulation, and control for robot digital twins in NVIDIA
+      Isaac Sim, Isaac Lab, and MuJoCo. This is master's research, not a graduate research assistantship or
+      paid position. Work runs on my own machine and an ASU workstation I can log into; I do not administer
+      lab computers.
   - title: Information Systems Security Analyst Intern
     organization: Gila River Indian Community
     period: June 2026 – December 2026
     summary: >-
-      Support endpoint and mobile security, network threat monitoring, SaaS security, phishing defense, and
-      secure remote troubleshooting. Work involves highly confidential information in a tribal government
-      environment supporting government agency operations.
+      Resolved ServiceNow tickets in person, by phone, and over RDP, including scareware and malware
+      removal; performed Active Directory lookups, password resets, account unlocks, and group changes; set
+      up, wiped, reimaged, inventoried, and managed devices, including mobile device management; supported
+      Duo MFA and Cisco VPN; ran Mimecast phishing simulations across departments; blocked malicious IPs
+      through endpoint security tools; and prepared and delivered security and AI awareness training in a
+      tribal government IT environment.
   - title: Project Collaboration
     organization: NAU Institute of Advanced Applications of Artificial Intelligence
     period: Academic collaboration
     summary: >-
       Built a course-catalog scraping and analysis workflow used to examine AI and ethics-related curriculum
       coverage through reproducible data collection and reporting.
+  - title: Online Grocery Associate
+    organization: Walmart
+    period: January 2019 – August 2021
 
 research_items:
-  - title: twinsmith UR5e digital twin
-    summary: >-
-      Real UR5e wrist-camera clips are matched to part poses and rebuilt in Isaac Sim. The project cut mean
-      read-and-match time from 11.64 s to 5.63 s on 29 clips, with unchanged pose estimates. Sending a plan
-      back to the physical robot is not yet shown.
   - title: Energy-aware prescribed-time quadrotor trajectory following
     summary: >-
       Team project with John Lok. Our team designed and improved a prescribed-time quadrotor controller
       in simulation, which placed first in the class's windy-conditions benchmark competition; we are
       working toward a publication. The team's Nov 16, 2026 simulation update reports 205, 224, and 248
       successes out of 300 for fixed inertia, torque term only, and full adaptation. Nothing has flown.
+  - title: twinsmith UR5e digital twin
+    summary: >-
+      Real UR5e wrist-camera clips are matched to part poses and rebuilt in Isaac Sim. The project cut mean
+      read-and-match time from 11.64 s to 5.63 s on 29 clips, with unchanged pose estimates. Sending a plan
+      back to the physical robot is not yet shown.
   - title: Unitree G1 humanoid locomotion
     summary: >-
       Simulation only. Fall-to-walk success was 51.6% (387 of 750) with the recovery checkpoint and
