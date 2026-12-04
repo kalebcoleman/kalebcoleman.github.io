@@ -214,5 +214,12 @@ figcaption { color: var(--muted); font-size: .78rem; margin-top: .6rem; }
 .project-card-detailed .media-figure { margin: 1rem 0 .6rem; }
 @media (max-width: 900px) { .lead-demo { grid-template-columns: 1fr; gap: 1.5rem; } .secondary-grid, .compact-grid { grid-template-columns: 1fr; } }
 .media-placeholder { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; margin-bottom: 1.1rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: 1rem; }
+.archive { border-top: 1px solid var(--border); padding-top: .9rem; }
+.archive > summary { cursor: pointer; }
+.archive > summary .archive-title { display: block; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.15rem); letter-spacing: -.055em; }
+.archive > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.archive-list { list-style: none; margin: .4rem 0 0; padding: 0; }
+.archive-list li { padding: .55rem 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+.archive-list a { color: var(--accent-strong); font-weight: 700; }
 .feature-figure { margin: 1.5rem 0; max-width: 960px; }
 .feature-figure img { display: block; width: 100%; height: auto; border-radius: 12px; }

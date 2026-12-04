@@ -9,7 +9,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import app as portfolio  # noqa: E402
-from app import HOME_LAYOUT, PAGE_DESCRIPTIONS, PROFILE, PROJECTS, SKILLS, STATUS_LABELS, app, home_sections  # noqa: E402
+from app import PAGE_DESCRIPTIONS, PAGE_SECTIONS, PROFILE, PROJECTS, SKILLS, STATUS_LABELS, app, resolved_sections  # noqa: E402
 
 # twinsmith's former name, in any case and with a hyphen, underscore or space; spelled as a pattern so the repository never contains it.
 OLD_PROJECT_NAME = re.compile(r"isaac[- _]mcp", re.IGNORECASE)
@@ -22,8 +22,8 @@ class PortfolioRouteTests(unittest.TestCase):
 
     def test_primary_routes_render(self) -> None:
         route_markers = {
-            "/home": b"Digital twins across systems",
-            "/projects": b"Curated technical work",
+            "/home": b"Real robots first",
+            "/projects": b"Selected work",
             "/skills": b"Technical toolkit",
             "/experience": b"Applied work, research direction, and recognition",
             "/contact": b"Get in touch",
@@ -60,15 +60,12 @@ class PortfolioRouteTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 302)
                 self.assertTrue(response.headers["Location"].endswith(target))
 
-    def test_capstone_poster_is_linked_and_present(self) -> None:
-        response = self.client.get("/projects")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(b"static/nau-capstone-poster.pdf", response.data)
-        self.assertIn(b"static/images/nau-capstone-poster-preview.jpg", response.data)
-        for name in ("nau-capstone-poster.pdf", "images/nau-capstone-poster-preview.jpg"):
-            with self.subTest(file=name):
-                self.assertTrue((PROJECT_ROOT / "static" / name).is_file())
-        self.assertTrue((PROJECT_ROOT / "static" / "nau-capstone-poster.pdf").read_bytes().startswith(b"%PDF"))
+    def test_capstone_is_an_archive_line_not_a_feature_panel(self) -> None:
+        projects = self.client.get("/projects").get_data(as_text=True)
+        self.assertIn('id="nau-capstone"', projects)
+        self.assertNotIn("nau-capstone-poster", projects)
+        self.assertNotIn("layout: feature", projects)
+        self.assertFalse(next(p for p in PROJECTS if p["slug"] == "nau-capstone").get("layout"))
 
     def test_nba_modeling_project_links_render(self) -> None:
         response = self.client.get("/projects")
@@ -86,13 +83,27 @@ class PortfolioRouteTests(unittest.TestCase):
         self.assertGreaterEqual(len(PROJECTS), 6)
         self.assertGreaterEqual(len(SKILLS), 5)
 
-        projects_page = self.client.get("/projects")
-        self.assertEqual(projects_page.status_code, 200)
-        self.assertIn(b"NBA Shot Data Engineering Package", projects_page.data)
-        # Weak older entries are hidden via the `hidden` flag (kept in the YAML so they can return).
-        self.assertNotIn(b"Diffusion and Autoencoder Image Models", projects_page.data)
-        self.assertNotIn(b"AI Multitool Assistant", projects_page.data)
-        self.assertNotIn(b"Build Notes Across Portfolio Projects", projects_page.data)
+        projects_page = self.client.get("/projects").get_data(as_text=True)
+        for shown in (
+            "UR5e Scene Scan to Simulation",
+            "S500 Prescribed-Time Controller",
+            "Leakage-Aware NBA Win Modeling",
+            "NBAData",
+            "DataFest 2026",
+            "Halma AI",
+            "twinsmith",
+            "Unitree G1 Locomotion",
+            "Contact-Rich Robotic Assembly",
+            "TurtleBot3",
+            "NBA Shot Data Engineering Package",
+            "NAU Capstone on Shot Difficulty",
+            "Diffusion and Autoencoder Image Models",
+        ):
+            with self.subTest(shown=shown):
+                self.assertIn(shown, projects_page)
+        for hidden in ("AI Multitool Assistant", "NAU Course Catalog Scraper", "submission-template", "Build Notes Across Portfolio Projects"):
+            with self.subTest(hidden=hidden):
+                self.assertNotIn(hidden, projects_page)
 
     def test_navigation_and_resume_action_present(self) -> None:
         home_page = self.client.get("/home")
@@ -101,100 +112,112 @@ class PortfolioRouteTests(unittest.TestCase):
         self.assertIn(b"Resume", home_page.data)
 
     def _layout_slugs(self) -> list[str]:
-        return [HOME_LAYOUT["lead"], *HOME_LAYOUT["secondary"], *HOME_LAYOUT["more_robotics"], *HOME_LAYOUT["data_science"]]
+        return [slug for section in PAGE_SECTIONS for slug in section["slugs"]]
 
     def test_home_layout_is_deliberate_and_media_follows_projects(self) -> None:
         slugs = [project["slug"] for project in PROJECTS]
         self.assertEqual(len(slugs), len(set(slugs)))
         layout = self._layout_slugs()
+        visible = [project["slug"] for project in PROJECTS if not project.get("hidden")]
+        self.assertEqual(layout, visible)
+        self.assertEqual(
+            {project["slug"] for project in PROJECTS if project.get("hidden")},
+            {"nau-course-scraper", "ai-multitool-assistant"},
+        )
         self.assertEqual(len(layout), len(set(layout)))
-        for slug in layout:
-            self.assertIn(slug, slugs)
         for project in PROJECTS:
             for ref in filter(None, [project.get("image"), project.get("media"), *(project.get("gallery") or []), *(project.get("figures") or [])]):
                 with self.subTest(project=project["slug"], media=ref.get("src") or ref.get("file")):
                     self.assertTrue((PROJECT_ROOT / "static" / (ref.get("src") or ref.get("file"))).is_file())
                     self.assertGreater(len(ref["alt"]), 30)
-        # Reordering the layout keeps each project's own media attached to it.
-        original = dict(HOME_LAYOUT)
-        HOME_LAYOUT["secondary"] = list(reversed(original["secondary"]))
+        coming_soon = next(project for project in PROJECTS if project["slug"] == "ur5e-real2sim")
+        quadrotor = next(project for project in PROJECTS if project["slug"] == "quadrotor-control")
+        for unlinked in (coming_soon, quadrotor):
+            self.assertFalse(unlinked.get("repo_url"))
+            self.assertFalse(unlinked.get("media"))
+        # Reordering a section keeps each project's own media attached to it.
+        hardware = PAGE_SECTIONS[0]
+        original = list(hardware["slugs"])
+        hardware["slugs"] = list(reversed(original))
         try:
             html = self.client.get("/home").get_data(as_text=True)
         finally:
-            HOME_LAYOUT.update(original)
-        for project in home_sections()["secondary"]:
+            hardware["slugs"] = original
+        for project in resolved_sections()[0]["projects"]:
             card = html.split(f'id="sec-{project["slug"]}"')[0].rsplit("<article", 1)[1]
             if project.get("media"):
                 self.assertIn(project["media"]["src"], card)
             else:
                 self.assertIn(project["placeholder"], card)
-        # The lead renders its own media when it has one, or its text placeholder when it does not.
-        lead = home_sections()["lead"]
-        self.assertTrue(lead.get("media") or lead.get("placeholder"))
 
-    def test_home_leads_with_the_drone_then_digital_twins_and_keeps_older_work_below(self) -> None:
-        home = self.client.get("/home").get_data(as_text=True)
+    def test_pages_lead_with_hardware_then_data_then_tooling(self) -> None:
         order = (
-            "Prescribed-Time Quadrotor Trajectory Following", "twinsmith</h3>", "Unitree G1 Humanoid Locomotion",
-            "Contact-Rich Robotic Assembly Testbed", "TurtleBot3 ROS 2 Sensing and Nav2", "DataFest", "NBA Win Modeling",
+            "UR5e Scene Scan to Simulation",
+            "S500 Prescribed-Time Controller",
+            "Leakage-Aware NBA Win Modeling",
+            "NBAData",
+            "DataFest",
+            "Halma AI",
+            "Tooling and side projects",
+            ">twinsmith<",
+            "Unitree G1 Locomotion",
+            "Contact-Rich Robotic Assembly",
+            "Older work",
+            "TurtleBot3",
+            "NBA Shot Data Engineering Package",
+            "NAU Capstone on Shot Difficulty",
+            "Diffusion and Autoencoder Image Models",
         )
-        for marker in order:
-            self.assertIn(marker, home)
-        positions = [home.index(marker) for marker in order]
-        self.assertEqual(positions, sorted(positions))
-        self.assertEqual(HOME_LAYOUT["lead"], "quadrotor-control")
-        # Projects page order (Main tier): drone, then the digital-twins work (twinsmith, Jenga direction).
-        self.assertEqual([p["slug"] for p in PROJECTS if p.get("layout") != "feature"][:4], [
-            "quadrotor-control", "twinsmith", "jenga-direction", "g1-locomotion-lab",
-        ])
-        self.assertIn("237 of 256", home)
-        projects_page = self.client.get("/projects").get_data(as_text=True)
-        # Older work stays off the home grid; the visible older project remains on the projects page.
-        for older in ("AI Multitool", "NAU Course Catalog Scraper", "NBA Shot Data Engineering Package", "Diffusion and Autoencoder Image Models"):
-            self.assertNotIn(older, home)
-        self.assertIn("NBA Shot Data Engineering Package", projects_page)
-        # Weak older entries are hidden on the projects page.
-        for hidden in ("AI Multitool", "NAU Course Catalog Scraper", "Diffusion and Autoencoder Image Models"):
-            self.assertNotIn(hidden, projects_page)
+        for route in ("/home", "/projects"):
+            page = self.client.get(route).get_data(as_text=True)
+            positions = [page.index(marker) for marker in order]
+            with self.subTest(route=route):
+                self.assertEqual(positions, sorted(positions))
+        projects = self.client.get("/projects").get_data(as_text=True)
+        self.assertIn('id="quadrotor-control"', projects)
+        self.assertIn('id="turtlebot3-ros2-lidar"', projects)
+        self.assertEqual(
+            [section["id"] for section in PAGE_SECTIONS],
+            ["hardware", "data", "tooling", "older"],
+        )
+        tooling = next(section for section in PAGE_SECTIONS if section["id"] == "tooling")
+        self.assertIn("contact-assembly-lab", tooling["slugs"])
+        self.assertNotIn("contact-assembly-lab", PAGE_SECTIONS[0]["slugs"])
 
     def test_image_reconstruction_is_a_minor_older_project(self) -> None:
-        robotics_and_data = [p["slug"] for p in PROJECTS if p.get("layout") != "feature"]
-        self.assertEqual(robotics_and_data[-1], "image-reconstruction")
+        older = next(section["slugs"] for section in PAGE_SECTIONS if section["id"] == "older")
+        self.assertEqual(older[-1], "image-reconstruction")
         project = next(p for p in PROJECTS if p["slug"] == "image-reconstruction")
+        self.assertFalse(project.get("hidden"))
         self.assertEqual(project["badge"], "Older coursework")
         for group in SKILLS:
             self.assertNotIn("ImageReconstruction", str(group.get("evidence", "")))
 
     def test_video_media_is_accessible_and_light(self) -> None:
-        html = self.client.get("/home").get_data(as_text=True)
-        self.assertNotIn("autoplay", html)
-        featured = home_sections()["secondary"] + [home_sections()["lead"]]
-        videos = sum(1 for project in featured if project.get("media", {}).get("kind") == "video")
-        self.assertGreaterEqual(videos, 1)
-        self.assertEqual(html.count("<video controls"), videos)
-        self.assertEqual(html.count('preload="none"'), videos)
-        for project in featured:
-            media = project.get("media")
-            if media and media["kind"] == "video":
-                size = (PROJECT_ROOT / "static" / media["src"]).stat().st_size
-                self.assertLess(size, 1_000_000)
-                self.assertTrue((PROJECT_ROOT / "static" / media["poster"]).is_file())
+        home = self.client.get("/home").get_data(as_text=True)
+        projects = self.client.get("/projects").get_data(as_text=True)
+        self.assertNotIn("autoplay", home)
+        self.assertNotIn("autoplay", projects)
+        self.assertIn("media/contact-assembly-bridge.mp4", projects)
+        self.assertIn('preload="none"', projects)
+        size = (PROJECT_ROOT / "static" / "media" / "contact-assembly-bridge.mp4").stat().st_size
+        self.assertLess(size, 1_000_000)
 
     def test_contact_assembly_is_scoped_and_credited(self) -> None:
         html = self.client.get("/projects").get_data(as_text=True)
         for marker in (
-            "https://github.com/kalebcoleman/contact-assembly-lab", "docs/STRUCTURES.md", "FAILURES.md",
-            "21 complete in simulation", "no real-robot trials have been run", "not evidence of robustness",
-            "Intelligent Control Lab",
+            "https://github.com/kalebcoleman/contact-assembly-lab", "docs/STRUCTURES.md", "ros2/README.md",
+            "21 of 29", "fake hardware", "has not been run on the robot",
+            "Intelligent Control Lab", "LEGO",
         ):
             self.assertIn(marker, html)
 
     def test_g1_project_uses_the_published_evaluation(self) -> None:
         html = self.client.get("/projects").get_data(as_text=True)
         for marker in (
-            "https://github.com/kalebcoleman/g1-locomotion-lab", "237 of 256", "231 and 233",
+            "https://github.com/kalebcoleman/g1-locomotion-lab",
             "51.6%", "387 of 750", "28.7%", "215 of 749", "docs/RESULTS.md",
-            "one policy from one training seed", "not a new algorithm of mine",
+            "Not a hardware result",
         ):
             self.assertIn(marker, html)
         # The older 16-episode twinsmith walking figures are gone.
@@ -205,42 +228,48 @@ class PortfolioRouteTests(unittest.TestCase):
         text = " ".join(self.client.get(r).get_data(as_text=True) for r in ("/home", "/projects", "/experience", "/skills"))
         self.assertNotIn("Researcher, RISE Lab", text)
         self.assertNotIn("self-calibrating", text.lower())
-        # "Digital twin" is the positioning, so it must stay scoped to simulation.
         self.assertIn("digital twin", text.lower())
-        self.assertIn("not yet calibrated against hardware", text)
-        self.assertIn("Everything here runs in simulation", text)
-        self.assertIn("not a finished robot or a proven controller", text)
-        self.assertIn("separately record a simulated", text)
-        self.assertNotIn("use a Create 3, not this TurtleBot", text)
-        self.assertIn("Nav2 navigates the simulated robot to a goal", text)
-        self.assertIn("measured accuracy or repeated", text)
-        # The TurtleBot3 card no longer says navigation or localization is not shown.
-        self.assertNotIn("closed-loop Nav2 navigation", text)
+        self.assertIn("is not validated", text)
+        self.assertIn("no Jenga results", text)
+        self.assertIn("Coming soon", text)
+        self.assertIn("205", text)
+        self.assertIn("224", text)
+        self.assertIn("248", text)
+        self.assertIn("Nothing has flown", text)
+        self.assertNotIn("battery", text.lower())
+        self.assertNotIn("John Lok led", text)
+        self.assertNotIn("led controller", text.lower())
+        self.assertNotIn("My part", text)
+        self.assertNotIn("energy-aware", text.lower())
         self.assertNotIn("SUCCEEDED", text)
         self.assertNotIn("PCA", text)
-        self.assertIn("50.6 ms", text)
-        self.assertIn("20 ms budget", text)
         self.assertNotIn("within the 20 ms", text.lower())
         self.assertNotIn("met the 20 ms", text.lower())
 
-    def test_brick_framing_is_de_emphasized(self) -> None:
+    def test_brick_framing_stays_scoped_to_the_ros2_package(self) -> None:
         for route in ("/home", "/projects", "/skills", "/experience", "/contact"):
             text = self.client.get(route).get_data(as_text=True).lower()
             with self.subTest(route=route):
-                self.assertNotIn("lego", text)
                 self.assertNotIn("brick stacking", text)
-        # On the home page the only remaining mention is the BrickSim credit.
-        self.assertNotIn("brick", self.client.get("/home").get_data(as_text=True).lower().replace("bricksim", ""))
+                self.assertNotIn("brick", text.replace("bricksim", ""))
+        # LEGO is the ROS 2 package's own word, and only next to the fake-hardware limit.
+        projects = self.client.get("/projects").get_data(as_text=True)
+        self.assertIn("LEGO", projects)
+        self.assertIn("fake hardware", projects)
+        self.assertLess(projects.lower().count("lego"), 8)
 
     def test_private_team_repository_is_not_exposed(self) -> None:
         text = self.client.get("/projects").get_data(as_text=True)
         self.assertNotIn("ClearCastLLC", text)
         self.assertNotIn("PrescribedTimeDroneController", text)
+        self.assertNotIn("ur5e-real2sim2real", text)
 
     def test_twinsmith_project_and_status_labels(self) -> None:
         html = self.client.get("/projects").get_data(as_text=True)
         self.assertIn("https://github.com/kalebcoleman/twinsmith", html)
-        self.assertIn("1,586", html)
+        self.assertIn("11.64 s", html)
+        self.assertIn("5.63 s", html)
+        self.assertIn("29 clips", html)
         self.assertNotIn("15,178", html)
         self.assertNotIn("PhysX-only", html)
         self.assertNotIn("129 tools", html)
@@ -265,7 +294,7 @@ class PortfolioRouteTests(unittest.TestCase):
 
     def test_private_repositories_are_not_linked(self) -> None:
         private = (
-            "ur5e-digital-twin", "rise-ur5e-twin", "bricksim-learning", "jenga-rl", "jenga-ur5e-twin", "urdf-reaching",
+            "ur5e-digital-twin", "ur5e-real2sim2real", "sim2real-puzzle", "rise-ur5e-twin", "bricksim-learning", "jenga-rl", "jenga-ur5e-twin", "urdf-reaching",
             "semiconductor-amr-demo", "g1-recovery", "drone-controller-validation", "PrescribedTimeDroneController",
             "BrickSim", "rise-two-arm-research", "unsupervised-machine-learning", "malware-analysis", "deep-learning-projects", "neovim-config",
             "nba-outcome-predictor", "free-builder", "free-builder-site", "portfolio",
@@ -302,13 +331,10 @@ class PortfolioRouteTests(unittest.TestCase):
             self.assertTrue(project.get("tagline"), slug)
             self.assertTrue(project.get("badge"), slug)
 
-    def test_capstone_is_data_driven(self) -> None:
-        capstone = next(p for p in PROJECTS if p["slug"] == "nau-capstone")
-        self.assertEqual(capstone["layout"], "feature")
-        html = self.client.get("/projects").get_data(as_text=True)
-        self.assertIn('id="nau-capstone"', html)
-        self.assertIn(capstone["name"], html)
-        self.assertNotIn("nau-capstone", (PROJECT_ROOT / "templates" / "projects.html").read_text(encoding="utf-8"))
+    def test_capstone_is_not_a_feature_layout(self) -> None:
+        capstone = next(project for project in PROJECTS if project["slug"] == "nau-capstone")
+        self.assertNotEqual(capstone.get("layout"), "feature")
+        self.assertNotIn("nau-capstone-poster", self.client.get("/projects").get_data(as_text=True))
 
     def test_static_export_serves_from_root_and_redirects_old_portfolio_paths(self) -> None:
         import tempfile
@@ -346,21 +372,26 @@ class PortfolioRouteTests(unittest.TestCase):
     def test_recruiter_audit_trims(self) -> None:
         pages = {route: self.client.get(route).get_data(as_text=True) for route in self.ROUTES}
         everything = " ".join(pages.values())
-        for gone in ("Halma", "GRAMMY", "Career Accelerator", "TypeScript", "JavaScript", "/ 2026", "System identification",
+        for gone in ("GRAMMY", "Career Accelerator", "TypeScript", "JavaScript", "/ 2026", "System identification",
                      "Model predictive control</span>", ">MPC<", "extends the portfolio", "interlocking bricks"):
             with self.subTest(gone=gone):
                 self.assertNotIn(gone, everything)
-        self.assertNotIn("halma-ai", [project["slug"] for project in PROJECTS])
-        self.assertIn("Energy-Aware Prescribed-Time Quadrotor Trajectory Following", pages["/projects"])
+        self.assertIn("halma-ai", [project["slug"] for project in PROJECTS])
+        self.assertIn("S500 Prescribed-Time Controller", pages["/projects"])
         self.assertIn("Nov 16, 2026", pages["/projects"])
         self.assertIn("not a final report", pages["/projects"])
-        self.assertIn("NMPC baseline reproduction", pages["/projects"])
-        self.assertIn("A course lab done with classmates", pages["/projects"])
-        # Brick wording survives only in the BrickSim credit.
+        self.assertIn("Joint work with John Lok", pages["/projects"])
+        self.assertIn("June 2026 – December 2026", pages["/experience"])
+        self.assertNotIn("June 2026 - Present", pages["/experience"])
+        self.assertNotIn("June 2026 – Present", pages["/experience"])
+        self.assertIn("disturbance benchmark", pages["/projects"])
+        self.assertIn("working toward a publication", pages["/projects"])
+        self.assertNotIn("placed first", everything.lower())
+        self.assertNotIn("won the competition", everything.lower())
         for route, html in pages.items():
             with self.subTest(route=route):
                 self.assertNotIn("brick", html.lower().replace("bricksim", ""))
-                self.assertNotIn("lego", html.lower())
+                self.assertNotIn("John Lok led", html)
 
     def test_social_preview_and_favicon(self) -> None:
         self.assertEqual(set(PAGE_DESCRIPTIONS), {"home", "projects", "skills", "experience", "contact"})
@@ -409,6 +440,9 @@ class PortfolioRouteTests(unittest.TestCase):
                 self.assertNotIn("BrickSim", link)
                 if "/projects/#" in link:
                     self.assertIn(link.split("#", 1)[1], slugs)
+        projects = self.client.get("/projects").get_data(as_text=True)
+        self.assertIn('id="quadrotor-control"', projects)
+        self.assertIn('id="turtlebot3-ros2-lidar"', projects)
 
 if __name__ == "__main__":
     unittest.main()

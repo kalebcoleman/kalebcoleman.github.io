@@ -68,29 +68,28 @@ The user requested GitHub Pages hosting. `.github/workflows/pages.yml` is the pr
 - The repository is `kalebcoleman/kalebcoleman.github.io` and the site is served from `https://kalebcoleman.github.io/` (base path `/`). `build_static.py` also writes `/portfolio/...` redirect pages and a `404.html` so old `/portfolio/` links keep working.
 - Content lives in `data/projects.yaml` (projects and home-page layout) and `data/site.yaml` (profile, skills, experience, education). Add or edit projects there, not in `app.py` or the templates.
 - Positioning: digital twins across systems (Unitree G1, contact-rich assembly, twinsmith, quadrotor). Keep every claim scoped to simulation unless hardware results exist, and keep the upstream credits.
-- Do not use LEGO or brick-stacking framing. The `contact-assembly-lab` project is described as a contact-rich robotic assembly testbed; BrickSim is named only as a credit.
-- Never link private repositories. The two-arm UR5e test (`rise-two-arm-research`) was removed from the site and made private in November 2026; do not re-add it. The image reconstruction project is an older coursework entry and stays last, off the home page.
+- Do not use brick-stacking framing. BrickSim is named only as a credit. LEGO appears only for the contact-assembly ROS 2 package, next to the statement that those checks used fake hardware and have not been run on the robot.
+- Never link private repositories. The two-arm UR5e test (`rise-two-arm-research`) was removed from the site and made private in November 2026; do not re-add it. `ur5e-real2sim2real` and the quadrotor repository stay unlinked. The image reconstruction project is older coursework and stays last in the data group.
 - The older sections above that describe `/1` to `/5` page content and the NBA gallery predate the current site; the numbered routes only redirect now.
 
 ## November 2026: NVIDIA AV and robotics materials
 
-Project order on the résumé, home page, and projects page is twinsmith (UR5e wrist-camera reconstruction), the quadrotor study, Unitree G1, then contact assembly and the older work. The G1 fall-to-walk figures are the simulation counts in `g1-locomotion-lab` `docs/RESULTS.md` (51.6% of 750, baseline 28.7% of 749). Quadrotor success counts are the team's Nov 16, 2026 simulation update, not a final report: 205, 224, and 248 of 300. Describe the work as a team project with John Lok: the team designed and improved a prescribed-time quadrotor controller in simulation, which achieved the best score among all class teams on the disturbance benchmark, and is working toward a publication. Do not claim Kaleb solo-designed the controller, and do not say he organized the team. Do not link private repositories or Drive files, and do not add a quadrotor comparison chart.
+The G1 fall-to-walk figures are the simulation counts in `g1-locomotion-lab` `docs/RESULTS.md` (51.6% of 750, baseline 28.7% of 749). Quadrotor success counts are the team's Nov 16, 2026 simulation update, not a final report: 205, 224, and 248 of 300. Write the quadrotor work as "we" (joint work with John Lok): we designed and improved a prescribed-time controller in simulation, which achieved the best score among all class teams on the disturbance benchmark, and we are working toward a publication. Do not say the team placed first, won a competition, or flew the vehicle. Do not link private repositories or Drive files, and do not add a quadrotor comparison chart.
 
-## December 2026: project tiers, experience facts, and the stale résumé PDF
+## December 2026: three groups, plus a collapsed older-work list
 
-This supersedes the November project-order note above. Current tiering, set in `data/projects.yaml` `home_layout` and the `projects:` list order:
+This supersedes the November project-order note. `data/projects.yaml` `sections` is the order on the home page and the projects page:
 
-- Main tier = the drone plus digital twins. `quadrotor-control` is the home-page lead. Digital twins also belong in Main: `twinsmith` leads the home `secondary` group (visually with the lead) and the Jenga thesis direction (`jenga-direction`) is part of the Main/digital-twins group (home-page compact "more robotics" block; on the projects page it sits right after twinsmith). Keep the existing "Digital twins across systems" home-section framing. There is no public MSU AMR project — do not invent one or add a placeholder card, and never link `semiconductor-amr-demo`.
-- Smaller tier = `g1-locomotion-lab`, `contact-assembly-lab`, `turtlebot3-ros2-lidar` (the rest of the home `secondary` group).
-- Older tier = data science / undergrad, lower on the page (`datafest-2026`, `nba-win-modeling` in the home `data_science` block; `nba-shot-package` and the NAU capstone stay visible on the projects page). Keep DataFest and the NAU capstone visible.
-- Weak older entries are hidden with `hidden: true` in `data/projects.yaml` and filtered out in `app.py`'s `projects()` route (never deleted). Currently hidden: `nau-course-scraper`, `ai-multitool-assistant`, `image-reconstruction`. Keep the entries in the file so any can be brought back by removing the flag.
+1. Hardware and thesis: UR5e scene scan (in progress, no link, no private media, no validated loop, no Jenga results) and `quadrotor-control` (keep that slug; the résumé links `#quadrotor-control`).
+2. Polished data and AI: nba-modeling, nba-data, datafest-2026, halma-ai.
+3. Tooling and side projects, the smaller tier: twinsmith, g1-locomotion-lab, and contact-assembly-lab. Contact assembly is not in the main tier.
+4. Older work is a collapsed one-line list, not deleted: `turtlebot3-ros2-lidar` (keep that slug; the résumé links it), spatialSportsR (`nba-shot-package`), the NAU capstone (`nau-capstone`, one line, not the feature panel), and ImageReconstruction (visible here, not `hidden`).
 
-Experience facts (in `data/site.yaml` and `resume/resume.html`):
+`nau-course-scraper` and `ai-multitool-assistant` stay in the YAML with `hidden: true` and are not shown. Do not add an MSU AMR card, and never link `semiconductor-amr-demo`.
 
-- GRIC (Gila River Indian Community): title "Information Systems Security Analyst Intern", dates Jun 2026 – Dec 2026 (never "Present"). Duties: ServiceNow tickets in person, by phone, and over RDP (incl. scareware/malware removal); Active Directory lookups, password resets, unlocks, group changes; device setup, wiping, reimaging, inventory, and mobile device management (MDM); Duo MFA and Cisco VPN support; security and AI awareness training he prepared and delivered; Mimecast phishing simulations across departments; blocking malicious IPs through endpoint security tools. The only product names allowed are Duo, Cisco, Mimecast, and ServiceNow — keep all other tools generic; never name ESET, Sophos, Corrata, Darktrace, or ThousandEyes; no firewall wording; and do not say "confidential information".
-- RISE Lab: unpaid M.S. research starting Aug 2026 — not a GRA or paid research assistantship. He uses his own machine and an ASU workstation he can log into; he does not administer lab PCs. Do not use the exact title string "Researcher, RISE Lab" (a test forbids it).
-- Walmart: "Online Grocery Associate", Jan 2019 – Aug 2021 only. Do not invent Walmart duties.
-- Keep the shared-team drone wording: the team designed and improved a prescribed-time quadrotor controller in simulation, which achieved the best score among all class teams on the disturbance benchmark, and is working toward a publication. Do not say it was a "competition" or that the team "placed first." Résumé leads Research and Projects with the drone, then twinsmith and the rest.
+Experience facts (in `data/site.yaml`; the résumé PDF is already rebuilt on master — do not edit `resume/` or `static/resume.pdf` in this reorder):
 
-The committed `static/resume.pdf` can be stale relative to `resume/resume.html`; it is only rebuilt with `resume/build.sh` (headless Chrome + Carlito) when a machine has a browser. When the PDF is not rebuilt, do not edit it and leave the pinned SHA-256 in `tests/test_routes.py` pointing at the committed PDF.
+- GRIC: "Information Systems Security Analyst Intern", June 2026 – December 2026 (never "Present"). Keep the ServiceNow, Active Directory, device, Duo, Cisco, Mimecast, and training duties already on the page. Product names allowed: Duo, Cisco, Mimecast, and ServiceNow. Do not say "confidential information".
+- RISE Lab: unpaid M.S. research starting August 2026, not a GRA. Do not use the title "Researcher, RISE Lab".
+- Walmart: "Online Grocery Associate", January 2019 – August 2021, title and dates only.
 
