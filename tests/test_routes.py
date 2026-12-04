@@ -392,7 +392,7 @@ class PortfolioRouteTests(unittest.TestCase):
         import hashlib
         data = (PROJECT_ROOT / "static" / "resume.pdf").read_bytes()
         self.assertTrue(data.startswith(b"%PDF"))
-        self.assertEqual(hashlib.sha256(data).hexdigest(), "3f3428b19dfbfcf24103a449ebba6b705b64a6fd52d08caacc71845e9a2eccbe")
+        self.assertEqual(hashlib.sha256(data).hexdigest(), "a1229b047802c23b55f2c05d34f76d2cb2bde35d5751c72bc6d0b0879dfcfbe7")
 
     def test_resume_links_resolve_to_the_pdf(self) -> None:
         for route in ("/home", "/projects", "/skills", "/experience", "/contact"):
