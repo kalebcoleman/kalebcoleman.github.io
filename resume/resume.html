@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <title>resume.html</title>
 <style>
-  @page { size: letter; margin: 0.36in 0.5in 0.4in; }
+  @page { size: letter; margin: 0.30in 0.5in 0.30in; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: Carlito, Calibri, sans-serif; font-size: 10pt; line-height: 1.17; color: #111; }
+  body { font-family: Carlito, Calibri, sans-serif; font-size: 10pt; line-height: 1.13; color: #111; }
   a { color: inherit; text-decoration: none; }
   header { text-align: center; margin-bottom: 0; }
   h1 { font-size: 20pt; margin: 0; line-height: 1.15; color: #111; }
   .contact a { color: #1a4f8b; }
-  h2 { font-size: 11pt; font-weight: 700; letter-spacing: 0.3pt; margin: 4pt 0 1.5pt; padding-bottom: 0.5pt; border-bottom: 0.8pt solid #333; }
+  h2 { font-size: 11pt; font-weight: 700; letter-spacing: 0.3pt; margin: 3pt 0 1pt; padding-bottom: 0.5pt; border-bottom: 0.8pt solid #333; }
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; gap: 12pt; }
   .row > span:last-child { white-space: nowrap; }
@@ -44,29 +44,32 @@
 <p><b>Programming, Data, and Tools:</b> Python, SQL, R, C, pandas, NumPy, PostgreSQL, SQLite, API ingestion, Model Context Protocol (MCP), Linux, Git, Docker</p>
 
 <h2>PROFESSIONAL EXPERIENCE</h2>
-<div class="row"><span><b>Information Systems Security Analyst Intern</b></span><span>Jun 2026 – Present</span></div>
+<div class="row"><span><b>Master's Research Student</b> | RISE Lab, Arizona State University</span><span>Aug 2026 – Present</span></div>
+<p>Unpaid M.S. research on perception, simulation, and control for robot digital twins (not a graduate research assistantship).</p>
+<div class="row"><span><b>Information Systems Security Analyst Intern</b></span><span>Jun 2026 – Dec 2026</span></div>
 <p><em>Gila River Indian Community | Information Technology Department | Sacaton, AZ</em></p>
 <ul>
-  <li>Support tribal government cybersecurity across thousands of devices and IP addresses; configure endpoint, mobile security, and next-generation antivirus tools.</li>
-  <li>Monitor network and SaaS threats, investigate anomalies, and support phishing defense and secure remote troubleshooting.</li>
-  <li>Deliver security training for tribal government staff; contribute to an ongoing initiative to bring secure AI tools to the tribe.</li>
+  <li>Resolved ServiceNow tickets in person, by phone, and over RDP — including scareware and malware removal — and blocked malicious IPs through endpoint security tools.</li>
+  <li>Performed Active Directory lookups, password resets, account unlocks, and group changes; supported Duo MFA and Cisco VPN; set up, wiped, reimaged, inventoried, and managed devices, including mobile device management (MDM).</li>
+  <li>Ran Mimecast phishing simulations across departments, and prepared and delivered security and AI awareness training for tribal government staff.</li>
 </ul>
+<div class="row"><span><b>Online Grocery Associate</b> | Walmart</span><span>Jan 2019 – Aug 2021</span></div>
 
 <h2>RESEARCH AND PROJECTS</h2>
+<div class="entry">
+  <div class="row"><span><a href="https://kalebcoleman.github.io/projects/#quadrotor-control"><b>Energy-Aware Prescribed-Time Quadrotor Trajectory Following</b></a> | Team project with John Lok</span><span>2026 – Present</span></div>
+  <ul>
+    <li>Our team (with John Lok) designed and improved a prescribed-time quadrotor controller in simulation, which achieved the best score among all class teams on the disturbance benchmark; we are working toward a publication. Hardware hover and tracking tests at the ASU Drone Studio are planned; nothing has flown.</li>
+    <li>Team Nov 16, 2026 project update (simulation, not a final report), 300 paired S500 flights: 205 fixed-inertia, 224 torque-term-only, and 248 full-adaptation successes. A success does not crash, meets the deadline test, and stays on the path afterward.</li>
+    <li>Submitted Colab p95 control step was 50.6 ms, over a 20 ms budget. Separate workstation runs were 12.0–13.2 ms p95, and a later Colab rerun was 39.2–42.0 ms. Not a real-time guarantee.</li>
+  </ul>
+</div>
 <div class="entry">
   <div class="row"><span><a href="https://github.com/kalebcoleman/twinsmith"><b>twinsmith</b>: UR5e Digital Twin from Wrist-Camera Data (Isaac Sim)</a> <a class="code" href="https://github.com/kalebcoleman/twinsmith">[code]</a> <a class="code" href="https://github.com/kalebcoleman/twinsmith/pull/152">[benchmark]</a></span><span>Oct 2026 – Present</span></div>
   <ul>
     <li>Match real UR5e wrist-camera recordings to part poses and rebuild the scene in Isaac Sim (Newton). On one still five-part clip, all five parts matched and the rebuild settled by at most 0.1 mm; stacked and leaning layouts are only partly solved, and that clip has no independent ground truth.</li>
     <li>The project cut mean single-process read-and-match time from 11.64 s to 5.63 s across 29 recorded clips, with unchanged pose estimates on that set. That is a component benchmark, not a full robot-cycle speedup.</li>
     <li>Simulated assembly that uses those estimates cannot command the physical arm. Taking a plan from the twin back to the robot is the goal and is not yet shown. The same repo is an MCP server (source 0.3.0) for Isaac Sim and Isaac Lab.</li>
-  </ul>
-</div>
-<div class="entry">
-  <div class="row"><span><a href="https://kalebcoleman.github.io/projects/#quadrotor-control"><b>Energy-Aware Prescribed-Time Quadrotor Trajectory Following</b></a> | Team project with John Lok</span><span>2026 – Present</span></div>
-  <ul>
-    <li>John Lok led controller development. My part: team organization and presentations, reproducing an archived MuJoCo NMPC baseline on a lab PC, and a timing and validation study. Hardware hover and tracking tests at the ASU Drone Studio are planned; nothing has flown.</li>
-    <li>Team Nov 16, 2026 project update (simulation, not a final report), 300 paired S500 flights: 205 fixed-inertia, 224 torque-term-only, and 248 full-adaptation successes. A success does not crash, meets the deadline test, and stays on the path afterward.</li>
-    <li>Submitted Colab p95 control step was 50.6 ms, over a 20 ms budget. Separate workstation runs were 12.0–13.2 ms p95, and a later Colab rerun was 39.2–42.0 ms. Not a real-time guarantee.</li>
   </ul>
 </div>
 <div class="entry">
