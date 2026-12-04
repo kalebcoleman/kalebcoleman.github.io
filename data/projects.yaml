@@ -39,14 +39,13 @@ projects:
     badge: Ongoing collaboration
     tagline: >-
       Team project with John Lok. Our team designed and improved a prescribed-time quadrotor controller
-      in simulation, which placed first in the class's windy-conditions benchmark competition; we are
+      in simulation, which achieved the best score among all class teams on the disturbance benchmark; we are
       working toward a publication. The Nov 16, 2026 simulation update reports 205 of 300 fixed-inertia, 224
       of 300 torque-term-only, and 248 of 300 full-adaptation successes on paired S500 flights. Hardware
       tests are planned.
     summary: >-
       Team project with John Lok on energy-aware prescribed-time quadrotor trajectory following in MuJoCo.
-      Our team designed and improved a prescribed-time quadrotor controller in simulation, which placed
-      first in the class's windy-conditions benchmark competition; we are working toward a publication.
+      Our team designed and improved a prescribed-time quadrotor controller in simulation, which achieved the best score among all class teams on the disturbance benchmark; we are working toward a publication.
       The flight counts below are from the team's Nov 16, 2026 project update. They are simulation results,
       not a final report. Hardware hover and tracking tests at the ASU Drone Studio are planned. Nothing
       has flown.

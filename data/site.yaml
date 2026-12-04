@@ -166,7 +166,7 @@ research_items:
   - title: Energy-aware prescribed-time quadrotor trajectory following
     summary: >-
       Team project with John Lok. Our team designed and improved a prescribed-time quadrotor controller
-      in simulation, which placed first in the class's windy-conditions benchmark competition; we are
+      in simulation, which achieved the best score among all class teams on the disturbance benchmark; we are
       working toward a publication. The team's Nov 16, 2026 simulation update reports 205, 224, and 248
       successes out of 300 for fixed inertia, torque term only, and full adaptation. Nothing has flown.
   - title: twinsmith UR5e digital twin
