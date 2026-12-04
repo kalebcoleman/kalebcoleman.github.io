@@ -113,15 +113,18 @@ projects:
     repo_name: Team research · private repository
     badge: Ongoing collaboration
     tagline: >-
-      Team project with John Lok. The Nov 16, 2026 simulation update reports 205 of 300 fixed-inertia, 224
+      Team project with John Lok. Our team designed and improved a prescribed-time quadrotor controller
+      in simulation, which placed first in the class's windy-conditions benchmark competition; we are
+      working toward a publication. The Nov 16, 2026 simulation update reports 205 of 300 fixed-inertia, 224
       of 300 torque-term-only, and 248 of 300 full-adaptation successes on paired S500 flights. Hardware
       tests are planned.
     summary: >-
       Team project with John Lok on energy-aware prescribed-time quadrotor trajectory following in MuJoCo.
-      John Lok led controller development. My part: team organization and presentations, reproducing an
-      archived MuJoCo NMPC baseline on a lab PC, and a timing and validation study. The flight counts below
-      are from the team's Nov 16, 2026 project update. They are simulation results, not a final report.
-      Hardware hover and tracking tests at the ASU Drone Studio are planned. Nothing has flown.
+      Our team designed and improved a prescribed-time quadrotor controller in simulation, which placed
+      first in the class's windy-conditions benchmark competition; we are working toward a publication.
+      The flight counts below are from the team's Nov 16, 2026 project update. They are simulation results,
+      not a final report. Hardware hover and tracking tests at the ASU Drone Studio are planned. Nothing
+      has flown.
     stack: [MuJoCo, NMPC baseline reproduction, S500 simulation, Prescribed-time control]
     highlights:
       - >-
@@ -142,8 +145,8 @@ projects:
       No flight tests and no measured battery savings. The 205, 224, and 248 counts are from the team's
       Nov 16 simulation update, not a final or published report. The submitted Colab step missed a 20 ms budget.
     credits: >-
-      Joint work with John Lok, who led controller development. Controller design and these results are the
-      team's. My part is organization, presentations, an NMPC baseline reproduction, and the timing study.
+      Joint work with John Lok. Our team designed and improved the prescribed-time controller in
+      simulation, and these results are the team's. We are working toward a publication.
     placeholder: Quadrotor · MuJoCo
 
   - slug: g1-locomotion-lab

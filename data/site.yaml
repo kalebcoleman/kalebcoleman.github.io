@@ -136,7 +136,7 @@ skills:
 experience:
   - title: Information Systems Security Analyst Intern
     organization: Gila River Indian Community
-    period: June 2026 - Present
+    period: June 2026 – December 2026
     summary: >-
       Support endpoint and mobile security, network threat monitoring, SaaS security, phishing defense, and
       secure remote troubleshooting. Work involves highly confidential information in a tribal government
@@ -156,10 +156,10 @@ research_items:
       back to the physical robot is not yet shown.
   - title: Energy-aware prescribed-time quadrotor trajectory following
     summary: >-
-      Team project with John Lok, who led controller development. My part is organization, presentations,
-      an NMPC baseline reproduction, and a timing study. The team's Nov 16, 2026 simulation update reports
-      205, 224, and 248 successes out of 300 for fixed inertia, torque term only, and full adaptation.
-      Nothing has flown.
+      Team project with John Lok. Our team designed and improved a prescribed-time quadrotor controller
+      in simulation, which placed first in the class's windy-conditions benchmark competition; we are
+      working toward a publication. The team's Nov 16, 2026 simulation update reports 205, 224, and 248
+      successes out of 300 for fixed inertia, torque term only, and full adaptation. Nothing has flown.
   - title: Unitree G1 humanoid locomotion
     summary: >-
       Simulation only. Fall-to-walk success was 51.6% (387 of 750) with the recovery checkpoint and
